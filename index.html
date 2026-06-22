@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>STAR Story Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">STAR</div>
+        <div>
+          <h1>STAR Story Builder</h1>
+          <p>Start rough. Practice confidently.</p>
+        </div>
+      </div>
+      <span class="privacy-badge">Private browser tool</span>
+      <button class="ghost-button" id="clearButton" type="button">Start over</button>
+    </header>
+
+    <main class="app-shell">
+      <section class="intro-band">
+        <div>
+          <h2>Turn a real work moment into a confident interview story.</h2>
+          <p>
+            Start rough. Improve as you go. Add more detail whenever you have it.
+          </p>
+        </div>
+        <div class="intro-actions">
+          <span>Best first step: add rough notes.</span>
+          <button class="primary-button" id="generateTopButton" type="button">Build my story</button>
+        </div>
+      </section>
+
+      <nav class="page-tabs" aria-label="Tool sections">
+        <button class="page-tab active" type="button" data-page="build">
+          <span class="step-number">1</span>
+          <span><strong>Build</strong><small>Add rough notes</small></span>
+        </button>
+        <button class="page-tab" type="button" data-page="improve">
+          <span class="step-number">2</span>
+          <span><strong>Coach &amp; Checklist</strong><small>Strengthen the story</small></span>
+        </button>
+        <button class="page-tab" type="button" data-page="outputs">
+          <span class="step-number">3</span>
+          <span><strong>Generated Answers</strong><small>STAR, resume, LinkedIn</small></span>
+        </button>
+        <button class="page-tab" type="button" data-page="saved">
+          <span class="step-number">4</span>
+          <span><strong>Answer Bank</strong><small>Saved drafts</small></span>
+        </button>
+        <button class="page-tab" type="button" data-page="practice">
+          <span class="step-number">5</span>
+          <span><strong>Practice</strong><small>Record and coach</small></span>
+        </button>
+      </nav>
+
+      <section class="app-page active" id="page-build">
+        <section class="workspace-grid build-grid">
+        <form class="builder-panel" id="storyForm">
+          <div class="panel-heading">
+            <p class="eyebrow">Your notes</p>
+            <h2>Story details</h2>
+            <p class="section-note">Fill in what you know. The raw notes box is enough to get started.</p>
+          </div>
+
+          <section class="guide-card">
+            <p class="eyebrow">How this works</p>
+            <h3>You do not need to fill out every box.</h3>
+            <div class="guide-steps">
+              <article>
+                <span>01</span>
+                <strong>Start messy</strong>
+                <p>A rough story is enough to begin.</p>
+              </article>
+              <article>
+                <span>02</span>
+                <strong>Add details anytime</strong>
+                <p>More detail helps tailor the response.</p>
+              </article>
+              <article>
+                <span>03</span>
+                <strong>Practice when ready</strong>
+                <p>Use generated answers, saved drafts, and feedback.</p>
+              </article>
+            </div>
+            <p><strong>Best first step:</strong> add a few rough notes about what happened and what you personally did.</p>
+          </section>
+
+          <section class="mode-card" aria-labelledby="mode-title">
+            <div>
+              <h3 id="mode-title">Choose how you want to start</h3>
+              <p>Use the raw notes box, the guided STAR prompts, or both. Leaving blanks is okay.</p>
+            </div>
+            <div class="mode-options">
+              <label><input type="radio" name="entryMode" value="guided" checked /> Step-by-step prompts</label>
+              <label><input type="radio" name="entryMode" value="raw" /> Raw notes first</label>
+            </div>
+          </section>
+
+          <section class="type-card" aria-labelledby="type-title">
+            <div>
+              <p class="eyebrow">Story type</p>
+              <h3 id="type-title">What kind of story is this?</h3>
+              <p>Pick the closest fit so the prompts, examples, and practice questions feel less generic.</p>
+            </div>
+            <select id="storyType" name="storyType">
+              <option value="not-sure">Not sure yet</option>
+              <option value="problem-solving">Problem-solving or process improvement</option>
+              <option value="teamwork">Teamwork or collaboration</option>
+              <option value="customer">Customer or user support</option>
+              <option value="learning">Learning a new tool or skill</option>
+              <option value="feedback">Using feedback or recovering from a mistake</option>
+              <option value="leadership">Leadership or taking initiative</option>
+              <option value="communication">Communication or explaining something clearly</option>
+              <option value="other">Other</option>
+            </select>
+          </section>
+
+          <div class="field-row two-up">
+            <label>
+              <span>Story title</span>
+              <input id="title" name="title" type="text" placeholder="Example: Improving handoff notes" />
+            </label>
+            <label>
+              <span>Role/team</span>
+              <input id="role" name="role" type="text" placeholder="Example: IT apprentice, service desk team" />
+            </label>
+          </div>
+
+          <label class="field raw-notes-field">
+            <span>Overall raw notes or rough story</span>
+            <small>Use this if you do not want to answer every prompt yet. The tool will keep missing details as follow-up questions.</small>
+            <textarea id="rawNotes" name="rawNotes" class="tall-textarea" placeholder="Paste messy notes here: what happened, what you did, what changed, feedback you got, or anything you remember."></textarea>
+          </label>
+
+          <label class="field">
+            <span>What happened?</span>
+            <small>Situation: What was going on? Who was involved?</small>
+            <textarea id="happened" name="happened" placeholder="Example: Our team was getting repeat questions because shift handoff notes were hard to scan."></textarea>
+          </label>
+
+          <label class="field">
+            <span>What was the challenge or goal?</span>
+            <small>Task: What were you responsible for?</small>
+            <textarea id="challenge" name="challenge" placeholder="Example: I needed to help make the notes easier for the next shift to understand."></textarea>
+          </label>
+
+          <label class="field">
+            <span>What did you personally do?</span>
+            <small>Action: Use "I" statements. What steps did you take?</small>
+            <textarea id="actions" name="actions" placeholder="Example: I reviewed common gaps, created a short template, and asked two teammates for feedback."></textarea>
+          </label>
+
+          <div class="field-row two-up">
+            <label>
+              <span>What skills did you use?</span>
+              <input id="skills" name="skills" type="text" placeholder="Example: communication, documentation, Excel" />
+            </label>
+            <label>
+              <span>Role or question this fits</span>
+              <input id="fit" name="fit" type="text" placeholder="Example: Tell me about solving a process problem" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>What was the result or impact?</span>
+            <small>Result: What changed because of your work?</small>
+            <textarea id="result" name="result" placeholder="Example: The next shift had clearer notes and fewer follow-up questions."></textarea>
+          </label>
+
+          <label class="field">
+            <span>Any numbers, metrics, feedback, or outcomes?</span>
+            <small>Use real details only. Leave blank if you do not have them yet.</small>
+            <textarea id="metrics" name="metrics" placeholder="Example: We reduced repeat questions from 10 per week to about 4. My lead said the template was easier to use."></textarea>
+          </label>
+
+          <label class="field">
+            <span>What did you learn?</span>
+            <small>Reflection: What would you repeat or improve next time?</small>
+            <textarea id="learned" name="learned" placeholder="Example: I learned that small documentation changes can make teamwork smoother."></textarea>
+          </label>
+
+          <details class="context-card optional-card">
+            <summary>Optional: resume or job description context</summary>
+            <div>
+              <p class="eyebrow">Role fit helper</p>
+              <h3 id="context-title">Resume or job description context</h3>
+              <p>Add a resume summary, job description, or target role notes so the story can connect to the right skills. Text files can be loaded automatically; for PDFs or Word docs, paste the key parts below.</p>
+            </div>
+            <div class="field-row two-up">
+              <label>
+                <span>Upload resume text</span>
+                <input id="resumeFile" type="file" accept=".txt,.md,.text" />
+              </label>
+              <label>
+                <span>Upload job description text</span>
+                <input id="jobFile" type="file" accept=".txt,.md,.text" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Resume notes</span>
+              <textarea id="resumeContext" name="resumeContext" placeholder="Paste resume summary, key skills, tools, projects, or achievements here."></textarea>
+            </label>
+            <label class="field">
+              <span>Job description or target role notes</span>
+              <textarea id="jobContext" name="jobContext" placeholder="Paste the job description, interview focus areas, or target role skills here."></textarea>
+            </label>
+          </details>
+
+          <details class="translator optional-card">
+            <summary>Optional: business impact translator</summary>
+            <div>
+              <p class="eyebrow">Business Impact Translator</p>
+              <h3 id="impact-title">Connect your story to broader value</h3>
+            </div>
+            <div class="impact-options" id="impactOptions">
+              <label><input type="checkbox" value="saved time" /> Saved time</label>
+              <label><input type="checkbox" value="improved a process" /> Improved a process</label>
+              <label><input type="checkbox" value="supported a team" /> Supported a team</label>
+              <label><input type="checkbox" value="improved communication" /> Improved communication</label>
+              <label><input type="checkbox" value="reduced errors" /> Reduced errors</label>
+              <label><input type="checkbox" value="helped a customer or user" /> Helped a customer/user</label>
+              <label><input type="checkbox" value="created a better experience" /> Better experience</label>
+            </div>
+          </details>
+
+          <button class="primary-button full-width" id="generateButton" type="submit">Build my story</button>
+        </form>
+        </section>
+      </section>
+
+      <section class="app-page" id="page-improve">
+        <aside class="helper-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Coach & checklist</p>
+            <h2>Resources to strengthen the story</h2>
+            <p class="section-note">These resources help you strengthen the story. Use them after a rough draft, or anytime you are stuck. You can return to Build and add details whenever you want.</p>
+          </div>
+
+          <div class="strength-card" id="strengthCard">
+            <div>
+              <p class="eyebrow">Story strength</p>
+              <h3 id="strengthLabel">Add a story to get feedback</h3>
+            </div>
+            <div class="strength-meter" aria-hidden="true">
+              <span id="strengthFill"></span>
+            </div>
+            <ul id="strengthNotes"></ul>
+          </div>
+
+          <div class="prompt-list">
+            <article>
+              <h3>Situation</h3>
+              <p>What was going on? Keep it brief: team, project, customer, deadline, or problem.</p>
+            </article>
+            <article>
+              <h3>Task</h3>
+              <p>What were you responsible for? Name your goal, not the whole team's job.</p>
+            </article>
+            <article>
+              <h3>Action</h3>
+              <p>What did you do? Start with "I" and include tools, decisions, and collaboration.</p>
+            </article>
+            <article>
+              <h3>Result</h3>
+              <p>What changed? Add real numbers, feedback, time saved, quality improved, or learning.</p>
+            </article>
+          </div>
+
+          <section class="checklist-card">
+            <h2>Strengthen my story</h2>
+            <ul id="checklist">
+              <li data-check="context">Clear context</li>
+              <li data-check="actions">Specific personal actions</li>
+              <li data-check="skills">Skills named</li>
+              <li data-check="impact">Outcome or impact included</li>
+              <li data-check="learning">Reflection/learning included</li>
+              <li data-check="specific">Not too vague</li>
+              <li data-check="length">Not too long</li>
+            </ul>
+          </section>
+
+          <section class="suggestion-card">
+            <h2>Make it stronger</h2>
+            <ul id="suggestions">
+              <li>Add a number or measurable outcome.</li>
+              <li>Name the tools or systems used.</li>
+              <li>Clarify your specific role.</li>
+              <li>Connect the story to business or team impact.</li>
+              <li>Add what you learned or would do differently.</li>
+            </ul>
+          </section>
+
+          <section class="starter-card">
+            <h2>Example starters</h2>
+            <div class="starter-buttons">
+              <button type="button" data-starter="process">Improved a process</button>
+              <button type="button" data-starter="teamwork">Helped a teammate</button>
+              <button type="button" data-starter="learning">Learned a tool</button>
+              <button type="button" data-starter="customer">Helped a user</button>
+            </div>
+          </section>
+
+          <section class="reference-card">
+            <h2>Helpful references</h2>
+            <a href="https://en.wikipedia.org/wiki/Situation,_task,_action,_result" target="_blank" rel="noreferrer">STAR method overview</a>
+            <a href="https://www.onetonline.org/" target="_blank" rel="noreferrer">Explore role skills with O*NET</a>
+            <a href="https://www.careeronestop.org/" target="_blank" rel="noreferrer">CareerOneStop interview resources</a>
+          </section>
+
+          <section class="privacy-card">
+            <h2>Privacy note</h2>
+            <p>This page runs in your browser. It does not save or send your notes unless you copy, download, or email them yourself.</p>
+          </section>
+        </aside>
+      </section>
+
+      <section class="app-page" id="page-outputs">
+      <section class="output-panel" id="outputPanel" aria-live="polite">
+        <div class="panel-heading">
+          <p class="eyebrow">Generated answers</p>
+          <h2>Copy-ready answer formats</h2>
+          <p class="section-note">Use these different formats for interviews, resumes, LinkedIn, and practice. Save strong drafts to your Answer Bank.</p>
+        </div>
+        <div id="missingInfo" class="missing-info hidden"></div>
+        <div class="output-actions">
+          <button class="ghost-button" id="copyAll" type="button">Copy all answers</button>
+          <button class="ghost-button" id="downloadStory" type="button">Download story text</button>
+          <button class="primary-button" id="saveAnswer" type="button">Save to Answer Bank</button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Generated answer formats">
+          <button class="tab active" type="button" data-target="fullStar">Full STAR story</button>
+          <button class="tab" type="button" data-target="natural">Natural spoken</button>
+          <button class="tab" type="button" data-target="sixty">60-second</button>
+          <button class="tab" type="button" data-target="twoMinute">2-minute</button>
+          <button class="tab" type="button" data-target="resume">Resume bullet</button>
+          <button class="tab" type="button" data-target="linkedin">LinkedIn</button>
+          <button class="tab" type="button" data-target="questions">Questions</button>
+        </div>
+
+        <div class="output-stack">
+          <article class="output-card active" id="fullStar">
+            <div class="output-header">
+              <div class="output-title">
+                <h3>Full STAR story</h3>
+                <p>Best for preparing a complete interview answer with clear Situation, Task, Action, and Result.</p>
+              </div>
+              <button class="copy-button" type="button" data-copy="fullStarText">Copy</button>
+            </div>
+            <pre id="fullStarText"></pre>
+          </article>
+
+          <article class="output-card" id="natural">
+            <div class="output-header">
+              <div class="output-title">
+                <h3>Natural spoken answer</h3>
+                <p>A more conversational answer to practice out loud before an interview or check-in.</p>
+              </div>
+              <button class="copy-button" type="button" data-copy="naturalText">Copy</button>
+            </div>
+            <pre id="naturalText"></pre>
+          </article>
+
+          <article class="output-card" id="sixty">
+            <div class="output-header">
+              <div class="output-title">
+                <h3>60-second answer</h3>
+                <p>A quick answer for networking, screening calls, manager updates, or shorter prompts.</p>
+              </div>
+              <button class="copy-button" type="button" data-copy="sixtyText">Copy</button>
+            </div>
+            <pre id="sixtyText"></pre>
+          </article>
+
+          <article class="output-card" id="twoMinute">
+            <div class="output-header">
+              <div class="output-title">
+                <h3>2-minute interview answer</h3>
+                <p>A fuller answer when you have room to explain your decisions, skills, and impact.</p>
+              </div>
+              <button class="copy-button" type="button" data-copy="twoMinuteText">Copy</button>
+            </div>
+            <pre id="twoMinuteText"></pre>
+          </article>
+
+          <article class="output-card" id="resume">
+            <div class="output-header">
+              <div class="output-title">
+                <h3>Resume bullet</h3>
+                <p>A concise achievement statement you can adapt for a resume, profile, or application.</p>
+              </div>
+              <button class="copy-button" type="button" data-copy="resumeOutputText">Copy</button>
+            </div>
+            <pre id="resumeOutputText"></pre>
+          </article>
+
+          <article class="output-card" id="linkedin">
+            <div class="output-header">
+              <div class="output-title">
+                <h3>LinkedIn/about-me answer</h3>
+                <p>A polished paragraph for an about section, intro message, or professional summary.</p>
+              </div>
+              <button class="copy-button" type="button" data-copy="linkedinText">Copy</button>
+            </div>
+            <pre id="linkedinText"></pre>
+          </article>
+
+          <article class="output-card" id="questions">
+            <div class="output-header">
+              <div class="output-title">
+                <h3>Interview questions this could answer</h3>
+                <p>Use these to decide where the story fits and to practice flexible answers.</p>
+              </div>
+              <button class="copy-button" type="button" data-copy="questionsText">Copy</button>
+            </div>
+            <pre id="questionsText"></pre>
+          </article>
+        </div>
+
+        <section class="collection-card compact-collection">
+          <div>
+            <p class="eyebrow">Answer Bank</p>
+            <h3>Save multiple stories before sharing</h3>
+            <p>Use this as a small answer bank. Saved answers stay in this browser until you clear them.</p>
+          </div>
+          <button class="ghost-button" type="button" data-page-link="saved">View Answer Bank</button>
+        </section>
+      </section>
+      </section>
+
+      <section class="app-page" id="page-saved">
+        <section class="saved-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Answer Bank</p>
+            <h2>Saved copies and drafts</h2>
+            <p class="section-note">Review saved STAR stories, copy individual drafts, or share the full collection for feedback.</p>
+          </div>
+          <section class="collection-card">
+            <div class="collection-actions">
+              <button class="ghost-button" id="copyCollection" type="button">Copy collection</button>
+              <button class="ghost-button" id="downloadCollection" type="button">Download collection</button>
+              <button class="ghost-button" id="clearCollection" type="button">Clear collection</button>
+            </div>
+            <div class="email-row">
+              <label>
+                <span>Email collection to</span>
+                <input id="collectionEmail" type="email" placeholder="coach@example.com" />
+              </label>
+              <button class="ghost-button" id="emailCollection" type="button">Create email draft</button>
+            </div>
+            <div class="collection-list" id="collectionList"></div>
+          </section>
+        </section>
+      </section>
+
+      <section class="app-page" id="page-practice">
+      <section class="practice-panel practice-studio" aria-labelledby="practice-title">
+        <div class="panel-heading">
+          <p class="eyebrow">Practice mode</p>
+          <h2 id="practice-title">Record an answer</h2>
+        </div>
+        <p class="practice-note">Record audio or video in your browser, then download it. To email it, download the recording first and attach it to the email draft.</p>
+        <div class="question-display">
+          <span>Current question</span>
+          <strong id="currentPracticeQuestion">Tell me about a time you solved a problem.</strong>
+        </div>
+        <div class="practice-controls">
+          <label>
+            <span>Practice question</span>
+            <select id="practiceQuestion">
+              <option>Tell me about a time you solved a problem.</option>
+              <option>Tell me about yourself.</option>
+              <option>Why are you interested in this role?</option>
+              <option>Tell me about a time you worked with a team.</option>
+              <option>Tell me about a time you learned something new.</option>
+              <option>Tell me about a time you helped a customer or user.</option>
+              <option>Tell me about a time you handled feedback.</option>
+              <option value="custom">Other / enter my own question</option>
+            </select>
+          </label>
+          <label>
+            <span>Recording type</span>
+            <select id="recordMode">
+              <option value="audio">Audio only</option>
+              <option value="video">Video and audio</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Custom practice question</span>
+          <input id="customPracticeQuestion" type="text" placeholder="Example: Why should we select you for this program?" />
+        </label>
+        <div class="record-actions">
+          <button class="primary-button" id="startRecording" type="button">Start recording</button>
+          <button class="ghost-button" id="stopRecording" type="button" disabled>Stop</button>
+          <a class="download-link hidden" id="downloadRecording" download="star-practice-recording.webm">Download recording</a>
+        </div>
+        <video id="recordPreview" controls playsinline></video>
+        <section class="coach-card" aria-labelledby="coach-title">
+          <div>
+            <p class="eyebrow">Virtual feedback coach</p>
+            <h3 id="coach-title">Get supportive feedback on a practice answer</h3>
+            <p>Paste a transcript, type notes while practicing, or summarize what you said. Feedback updates as you write.</p>
+          </div>
+          <label class="field">
+            <span>Practice answer or transcript</span>
+            <textarea id="practiceAnswer" class="tall-textarea" placeholder="Type or paste your answer here. The coach will look for clear context, personal action, impact, and reflection."></textarea>
+          </label>
+          <div class="coach-feedback" id="coachFeedback">
+            <p>Add a few sentences and the coach will respond here.</p>
+          </div>
+        </section>
+        <div class="email-row">
+          <label>
+            <span>Email to</span>
+            <input id="coachEmail" type="email" placeholder="coach@example.com" />
+          </label>
+          <button class="ghost-button" id="emailPractice" type="button">Create email draft</button>
+        </div>
+      </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+    <script src="script.js"></script>
+  </body>
+</html>
