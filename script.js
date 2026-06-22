@@ -2,6 +2,7 @@ const fields = {
   title: document.querySelector("#title"),
   role: document.querySelector("#role"),
   storyType: document.querySelector("#storyType"),
+  careerFocus: document.querySelector("#careerFocus"),
   rawNotes: document.querySelector("#rawNotes"),
   happened: document.querySelector("#happened"),
   challenge: document.querySelector("#challenge"),
@@ -135,6 +136,63 @@ const storyTypeCoach = {
   }
 };
 
+const careerFocusCoach = {
+  "not-sure": {
+    label: "early-career role",
+    skills: ["communication", "follow-through", "learning quickly", "ownership"],
+    impact: "shows reliability, growth, and readiness to contribute in a professional setting",
+    question: "How does this show the way you learn, communicate, or take ownership?"
+  },
+  technology: {
+    label: "technology, IT, data, or systems role",
+    skills: ["troubleshooting", "documentation", "systems thinking", "user support", "data accuracy"],
+    impact: "connects to clearer systems, fewer repeat issues, better user support, or more reliable data",
+    question: "What tool, system, data, or user issue did your work improve?"
+  },
+  "customer-service": {
+    label: "customer service, client support, or user support role",
+    skills: ["active listening", "clear communication", "service mindset", "follow-up", "problem solving"],
+    impact: "connects to a smoother customer experience, faster support, clearer expectations, or stronger trust",
+    question: "How did your actions make the experience easier, clearer, or more helpful for the customer or user?"
+  },
+  operations: {
+    label: "operations, logistics, or process support role",
+    skills: ["process improvement", "organization", "attention to detail", "coordination", "time management"],
+    impact: "connects to saving time, reducing confusion, improving handoffs, or making a process more reliable",
+    question: "What process, handoff, timeline, or detail became easier because of your work?"
+  },
+  "business-admin": {
+    label: "business, project, or administrative support role",
+    skills: ["organization", "communication", "prioritization", "documentation", "stakeholder support"],
+    impact: "connects to helping a team stay organized, communicate clearly, and move work forward",
+    question: "How did your work help the team stay organized, aligned, or prepared?"
+  },
+  "finance-risk": {
+    label: "finance, compliance, risk, or quality role",
+    skills: ["accuracy", "attention to detail", "documentation", "quality control", "risk awareness"],
+    impact: "connects to reducing errors, improving accuracy, protecting quality, or making information easier to review",
+    question: "What did you do that improved accuracy, quality, consistency, or confidence in the work?"
+  },
+  "health-community": {
+    label: "healthcare, community, or people support role",
+    skills: ["empathy", "clear communication", "confidentiality", "follow-through", "service mindset"],
+    impact: "connects to a better experience for people, clearer communication, trust, or dependable support",
+    question: "How did your work support a person, team, patient, member, or community need?"
+  },
+  "creative-marketing": {
+    label: "marketing, communications, or creative role",
+    skills: ["audience awareness", "clear messaging", "creativity", "collaboration", "feedback use"],
+    impact: "connects to clearer messaging, better engagement, stronger materials, or a better audience experience",
+    question: "How did your work make the message, content, or experience clearer for the audience?"
+  },
+  other: {
+    label: "mixed or custom role",
+    skills: ["adaptability", "communication", "ownership", "problem solving"],
+    impact: "connects to the practical value your work created for a team, customer, process, or project",
+    question: "What broader value did your work create for the team, customer, process, or project?"
+  }
+};
+
 const starterTemplates = {
   process: {
     storyType: "problem-solving",
@@ -219,7 +277,8 @@ function shorten(text, limit) {
 }
 
 function contextKeywords(data) {
-  const text = `${data.fit} ${data.jobContext} ${data.resumeContext}`.toLowerCase();
+  const career = getCareerCoach(data);
+  const text = `${data.fit} ${data.jobContext} ${data.resumeContext} ${career.skills.join(" ")}`.toLowerCase();
   const matches = [
     "communication",
     "teamwork",
@@ -241,6 +300,10 @@ function getStoryCoach(data) {
   return storyTypeCoach[data.storyType] || storyTypeCoach["problem-solving"];
 }
 
+function getCareerCoach(data) {
+  return careerFocusCoach[data.careerFocus] || careerFocusCoach["not-sure"];
+}
+
 function impactPhrase(data) {
   if (!data.impacts.length) return "";
   const list = data.impacts.join(", ").replace(/, ([^,]*)$/, ", and $1");
@@ -259,6 +322,7 @@ function missingQuestions(data) {
 
 function buildFullStar(data) {
   const coach = getStoryCoach(data);
+  const career = getCareerCoach(data);
   const title = data.title || "Untitled STAR story";
   const role = data.role ? `Role/team: ${data.role}` : "Role/team: Add your role or team.";
   const situation = sourceOrPrompt(data.happened, "Add the situation: what was going on, who was involved, and why it mattered.", data.rawNotes);
@@ -276,6 +340,7 @@ function buildFullStar(data) {
   return `${title}
 ${role}
 Story type: ${coach.label}
+Career focus: ${career.label}
 ${rawNoteBlock}${contextBlock}
 
 Situation:
@@ -294,11 +359,15 @@ Reflection:
 ${sentence(learned)}
 
 Coach angle:
-Use this as a ${coach.label} story by ${coach.angle}.`;
+Use this as a ${coach.label} story by ${coach.angle}.
+
+Early-career role angle:
+For a ${career.label}, this story can highlight ${career.skills.slice(0, 3).join(", ")}. ${career.impact}.`;
 }
 
 function buildNaturalSpoken(data) {
   const coach = getStoryCoach(data);
+  const career = getCareerCoach(data);
   return joinSentence([
     data.role ? `A good example from my time with ${data.role} is ${data.title || "a situation where I had to step up"}` : `A good example is ${data.title || "a situation where I had to step up"}`,
     data.happened || (data.rawNotes ? `The rough situation was ${shorten(data.rawNotes, 150)}` : "[Add one quick sentence about what was happening]"),
@@ -307,7 +376,8 @@ function buildNaturalSpoken(data) {
     data.skills ? `That used ${data.skills}` : "",
     data.result ? `The result was ${data.result.charAt(0).toLowerCase()}${data.result.slice(1)}` : "[Add what changed afterward]",
     data.metrics ? `One detail I can point to is ${data.metrics.charAt(0).toLowerCase()}${data.metrics.slice(1)}` : "",
-    data.learned ? `What I took from it was ${data.learned.charAt(0).toLowerCase()}${data.learned.slice(1)}` : "[Add what you learned]"
+    data.learned ? `What I took from it was ${data.learned.charAt(0).toLowerCase()}${data.learned.slice(1)}` : "[Add what you learned]",
+    data.careerFocus && data.careerFocus !== "not-sure" ? `That connects to ${career.label} because it shows ${career.skills.slice(0, 2).join(" and ")}` : ""
   ]);
 }
 
@@ -323,36 +393,42 @@ function buildSixty(data) {
 }
 
 function buildTwoMinute(data) {
+  const career = getCareerCoach(data);
   return `${buildSixty(data)}
 
 The part I would emphasize in an interview is my personal contribution: ${sentence(data.actions || "I still need to add the specific actions I took.")}
 The skills I can point to are: ${sentence(data.skills || "I still need to name the skills, tools, or systems I used.")}
 The impact was: ${sentence(data.result || "I still need to add the outcome or change that happened.")}
-${data.metrics ? `A concrete detail I can include is: ${sentence(data.metrics)}` : "A concrete detail I should still add is a real number, feedback note, time saved, error reduced, or other measurable outcome."}`;
+${data.metrics ? `A concrete detail I can include is: ${sentence(data.metrics)}` : "A concrete detail I should still add is a real number, feedback note, time saved, error reduced, or other measurable outcome."}
+Role connection: For a ${career.label}, I would connect this to ${career.skills.slice(0, 3).join(", ")} and explain how it ${career.impact}.`;
 }
 
 function buildResume(data) {
+  const career = getCareerCoach(data);
   const verb = data.actions ? "Improved" : "Contributed to";
   const focus = data.title || data.challenge || (data.rawNotes ? shorten(data.rawNotes, 70) : "a team project");
-  const skills = data.skills ? ` using ${data.skills}` : "";
+  const skills = data.skills ? ` using ${data.skills}` : ` using ${career.skills.slice(0, 2).join(" and ")}`;
   const result = data.result ? `, resulting in ${data.result.charAt(0).toLowerCase()}${data.result.slice(1)}` : ", with impact to be added";
   const metrics = data.metrics ? ` (${data.metrics})` : "";
   return `- ${verb} ${focus}${skills}${result}${metrics}.`;
 }
 
 function buildLinkedIn(data) {
+  const career = getCareerCoach(data);
   return joinSentence([
     data.role ? `As part of ${data.role}, I worked on ${data.title || "[add the story title]"}` : `I worked on ${data.title || "[add the story title]"}`,
     data.happened || (data.rawNotes ? `The rough context was ${shorten(data.rawNotes, 150)}` : ""),
     data.actions ? `I took ownership by ${data.actions.charAt(0).toLowerCase()}${data.actions.slice(1)}` : "[Add the specific actions you personally took]",
     data.skills ? `This helped me practice ${data.skills}` : "",
     data.result ? `The result was ${data.result.charAt(0).toLowerCase()}${data.result.slice(1)}` : "",
-    data.learned ? `I learned ${data.learned.charAt(0).toLowerCase()}${data.learned.slice(1)}` : ""
+    data.learned ? `I learned ${data.learned.charAt(0).toLowerCase()}${data.learned.slice(1)}` : "",
+    data.careerFocus && data.careerFocus !== "not-sure" ? `I am building early-career strengths in ${career.skills.slice(0, 3).join(", ")} for ${career.label}` : ""
   ]);
 }
 
 function buildQuestions(data) {
   const coach = getStoryCoach(data);
+  const career = getCareerCoach(data);
   const fit = data.fit || contextKeywords(data).join(", ") || "this kind of role";
   const keywords = contextKeywords(data);
   const questions = [
@@ -367,6 +443,10 @@ function buildQuestions(data) {
 
   if (keywords.length) {
     questions.push(`\nRole fit angle: This story may connect to ${keywords.join(", ")} based on the resume/job context you added.`);
+  }
+
+  if (data.careerFocus && data.careerFocus !== "not-sure") {
+    questions.push(`Career focus prompt: ${career.question}`);
   }
 
   questions.push(`Follow-up angle: Connect it back to ${fit} by naming the skill, action, and result in one sentence.`);
@@ -433,6 +513,7 @@ function updateSuggestions(data) {
   if (!containsPersonalAction(data.actions)) suggestions.push("Clarify your specific role with an 'I' statement.");
   if (data.rawNotes && !data.happened) suggestions.push("Pull one sentence from your raw notes into the Situation field.");
   if ((data.resumeContext || data.jobContext) && !data.fit) suggestions.push("Add the interview question or target role this story should fit.");
+  if (!data.careerFocus || data.careerFocus === "not-sure") suggestions.push("Choose a Career Focus if you want the wording to feel more tailored to a role area.");
   if (!data.impacts.length) suggestions.push("Choose at least one Business Impact Translator value.");
   if (!data.learned) suggestions.push("Add what you learned or what you would do differently next time.");
   if (!suggestions.length) suggestions.push("Nice shape. Now practice saying it out loud and trim anything that feels extra.");
@@ -918,7 +999,7 @@ stopRecordingButton.addEventListener("click", stopRecording);
 emailPracticeButton.addEventListener("click", createEmailDraft);
 copyAllButton.addEventListener("click", async () => {
   await copyText(buildAllOutputsText());
-  showToast("All versions copied");
+  showToast("All answers copied");
 });
 downloadStoryButton.addEventListener("click", downloadStoryText);
 saveAnswerButton.addEventListener("click", saveCurrentAnswer);

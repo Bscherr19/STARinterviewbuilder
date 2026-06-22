@@ -22,10 +22,15 @@
     <main class="app-shell">
       <section class="intro-band">
         <div>
-          <h2>Turn a real work moment into a confident interview story.</h2>
+          <h2>Turn an early-career work moment into a confident interview story.</h2>
           <p>
-            Start rough. Improve as you go. Add more detail whenever you have it.
+            Start with rough notes, build useful answers, then save and practice the ones you want to use.
           </p>
+          <div class="quick-path" aria-label="Suggested path">
+            <span>1. Add rough notes</span>
+            <span>2. Build answers</span>
+            <span>3. Save or practice</span>
+          </div>
         </div>
         <div class="intro-actions">
           <span>Best first step: add rough notes.</span>
@@ -76,8 +81,8 @@
               </article>
               <article>
                 <span>02</span>
-                <strong>Add details anytime</strong>
-                <p>More detail helps tailor the response.</p>
+                <strong>Answer what you can</strong>
+                <p>More detail helps, but blanks are okay.</p>
               </article>
               <article>
                 <span>03</span>
@@ -85,7 +90,7 @@
                 <p>Use generated answers, saved drafts, and feedback.</p>
               </article>
             </div>
-            <p><strong>Best first step:</strong> add a few rough notes about what happened and what you personally did.</p>
+            <p><strong>Best first step:</strong> add a few rough notes about what happened and what you personally did. The builder will ask follow-up questions instead of inventing missing results.</p>
           </section>
 
           <section class="mode-card" aria-labelledby="mode-title">
@@ -118,6 +123,25 @@
             </select>
           </section>
 
+          <section class="career-card" aria-labelledby="career-title">
+            <div>
+              <p class="eyebrow">Career focus</p>
+              <h3 id="career-title">What kind of role should this sound ready for?</h3>
+              <p>This uses built-in early-career language to make the story feel less generic. For exact role wording, paste a job description in the optional section below.</p>
+            </div>
+            <select id="careerFocus" name="careerFocus">
+              <option value="not-sure">Not sure yet</option>
+              <option value="technology">Technology, IT, data, or systems</option>
+              <option value="customer-service">Customer service, client support, or user support</option>
+              <option value="operations">Operations, logistics, or process support</option>
+              <option value="business-admin">Business, project, or administrative support</option>
+              <option value="finance-risk">Finance, compliance, risk, or quality</option>
+              <option value="health-community">Healthcare, community, or people support</option>
+              <option value="creative-marketing">Marketing, communications, or creative work</option>
+              <option value="other">Other or mixed role</option>
+            </select>
+          </section>
+
           <div class="field-row two-up">
             <label>
               <span>Story title</span>
@@ -125,7 +149,7 @@
             </label>
             <label>
               <span>Role/team</span>
-              <input id="role" name="role" type="text" placeholder="Example: IT apprentice, service desk team" />
+              <input id="role" name="role" type="text" placeholder="Example: help desk intern, operations assistant, project team" />
             </label>
           </div>
 
@@ -312,7 +336,7 @@
 
           <section class="privacy-card">
             <h2>Privacy note</h2>
-            <p>This page runs in your browser. It does not save or send your notes unless you copy, download, or email them yourself.</p>
+            <p>This page runs in your browser. The Answer Bank is saved only in this browser on this device. Nothing is sent anywhere unless you copy, download, or create an email draft yourself.</p>
           </section>
         </aside>
       </section>
@@ -424,7 +448,7 @@
           <div>
             <p class="eyebrow">Answer Bank</p>
             <h3>Save multiple stories before sharing</h3>
-            <p>Use this as a small answer bank. Saved answers stay in this browser until you clear them.</p>
+            <p>Use this as a small answer bank for interviews, check-ins, and applications. Saved answers stay in this browser until you clear them.</p>
           </div>
           <button class="ghost-button" type="button" data-page-link="saved">View Answer Bank</button>
         </section>
@@ -436,7 +460,7 @@
           <div class="panel-heading">
             <p class="eyebrow">Answer Bank</p>
             <h2>Saved copies and drafts</h2>
-            <p class="section-note">Review saved STAR stories, copy individual drafts, or share the full collection for feedback.</p>
+            <p class="section-note">Review saved STAR stories, copy individual drafts, or share the full collection for feedback. This is saved locally in this browser only.</p>
           </div>
           <section class="collection-card">
             <div class="collection-actions">

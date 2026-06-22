@@ -143,6 +143,23 @@ textarea {
   max-width: 760px;
 }
 
+.quick-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.quick-path span {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent-dark);
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 7px 10px;
+}
+
 .intro-actions {
   align-items: flex-end;
   display: grid;
@@ -398,6 +415,7 @@ textarea:focus {
 .mode-card,
 .context-card,
 .type-card,
+.career-card,
 .starter-card,
 .reference-card,
 .privacy-card,
@@ -416,6 +434,7 @@ textarea:focus {
 .mode-card h3,
 .context-card h3,
 .type-card h3,
+.career-card h3,
 .strength-card h3,
 .guide-card h3,
 .collection-card h3,
@@ -439,6 +458,7 @@ textarea:focus {
 .mode-card,
 .context-card,
 .type-card,
+.career-card,
 .starter-card,
 .reference-card,
 .privacy-card,
@@ -468,6 +488,7 @@ textarea:focus {
 .mode-card p,
 .context-card p,
 .type-card p,
+.career-card p,
 .privacy-card p,
 .guide-card p,
 .collection-card p,
